@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventTo/Trip Booking</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    /* ===== Base Styles ===== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0px;
+      background: linear-gradient(to bottom right, #a8edea, #fed6e3);
+      background: url('pictures/trip.jpg');
+      background-size:cover;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(120deg, #2b5876b3, #4e4376c9);
+      color: #fff;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1em;
+      margin-top: 10px;
+      color: #e3e3e3;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 30px;
+      gap: 100px;
+    }
+
+    /* ===== Form Section ===== */
+    .form-container {
+      flex: 1 1 350px;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      color: #2b5876;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #2b5876;
+      box-shadow: 0 0 10px rgba(43, 88, 118, 0.4);
+    }
+
+    button {
+      background: linear-gradient(120deg, #2b5876, #4e4376);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.1em;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(120deg, #4e4376, #2b5876);
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(43, 88, 118, 0.4);
+    }
+
+    /* ===== Map ===== */
+    .map-container {
+      flex: 1 1 600px;
+      height: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid #4e4376;
+      box-shadow: 0 0 20px rgba(43, 88, 118, 0.3);
+    }
+
+    /* ===== Places List ===== */
+    .places {
+      margin-top: 20px;
+    }
+
+    .place {
+      background: rgba(43, 88, 118, 0.1);
+      padding: 12px;
+      border-left: 4px solid #2b5876;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .place:hover {
+      background: rgba(43, 88, 118, 0.2);
+      transform: translateX(5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #fff;
+      background: #2b5876b0;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .map-container {
+        width: 90%;
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌍 Trip Event Booking</h1>
+    <p>Plan your perfect getaway with our curated travel destinations!</p>
+  </header>
+
+  <div class="container">
+    <div class="form-container">
+      <h2>Book Your Trip</h2>
+      <form id="tripForm">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="date">Trip Date:</label>
+        <input type="date" id="date" required>
+
+        <label for="destination">Destination:</label>
+        <select id="destination" required>
+          <option value="">Select Destination...</option>
+          <option value="Goa">Goa</option>
+          <option value="Manali">Manali</option>
+          <option value="Jaipur">Jaipur</option>
+          <option value="Kerala">Kerala</option>
+        </select>
+
+        <button type="submit">Book Trip</button>
+      </form>
+
+      <div class="places" id="placesList"></div>
+    </div>
+
+    <div class="map-container" id="map"></div>
+  </div>
+
+  <footer>© 2025 Trip Event Management | Explore. Dream. Discover. ✈️</footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Initialize Map
+    const map = L.map('map').setView([20.5937, 78.9629], 5); // India default
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+
+    // Trip Destinations Data
+    const destinations = {
+      "Goa": {
+        location: [15.2993, 74.1240],
+        spots: ["Baga Beach", "Dudhsagar Falls", "Fort Aguada", "Anjuna Market"]
+      },
+      "Manali": {
+        location: [32.2396, 77.1887],
+        spots: ["Solang Valley", "Rohtang Pass", "Hadimba Temple", "Mall Road"]
+      },
+      "Jaipur": {
+        location: [26.9124, 75.7873],
+        spots: ["Hawa Mahal", "Amber Fort", "Jal Mahal", "City Palace"]
+      },
+      "Kerala": {
+        location: [10.8505, 76.2711],
+        spots: ["Munnar Hills", "Alleppey Backwaters", "Kovalam Beach", "Thekkady"]
+      }
+    };
+
+    // Handle Form Submission
+    document.getElementById("tripForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const destName = document.getElementById("destination").value;
+      const selected = destinations[destName];
+      const placesDiv = document.getElementById("placesList");
+
+      if (selected) {
+        map.setView(selected.location, 10);
+
+        if (marker) map.removeLayer(marker);
+        marker = L.marker(selected.location).addTo(map)
+          .bindPopup(`<b>${destName}</b><br>Trip destination 🌴`).openPopup();
+
+        placesDiv.innerHTML = `<h3 style="color:#2b5876;">Top Places to Visit in ${destName}</h3>`;
+        selected.spots.forEach(place => {
+          const div = document.createElement("div");
+          div.classList.add("place");
+          div.textContent = place;
+          placesDiv.appendChild(div);
+        });
+
+        alert(`🌄 Your trip to ${destName} has been booked successfully!`);
+      }
+    });
+  </script>
+</body>
+</html>

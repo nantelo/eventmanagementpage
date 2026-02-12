@@ -1,0 +1,45 @@
+body{
+    padding-top: 100px;
+   
+    padding: 100px;
+    padding-bottom: 0px;
+  
+    
+}
+.title{
+    font-size: larger;
+    font-weight: 800;
+    text-shadow: orange 1px 1px;
+    position: relative;
+    left: 50px;
+}
+.flex-contain{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 80px;
+    row-gap: 40px;
+}
+.card_hov :hover{
+    scale:1.09;
+    background-color: rgb(63, 62, 62);
+    color: white;
+    cursor: pointer;
+    transition: ease-in-out 1s;
+}
+
+
+.secondimg{
+    width: 1010px;
+    position: absolute;
+    bottom: -40px;
+
+    
+}
+#darkmode{
+    background-color:black;
+    color: white;
+    font-weight: 900;
+    border-radius: 2px;
+    border: solid white 4px;
+}
+ 

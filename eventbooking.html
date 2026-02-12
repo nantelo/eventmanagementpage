@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventTo/signup?</title>
+    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body style="background-color: rgb(53, 52, 52); color:white; background:url('pictures/eventbookingimage.jpg');">
+   
+
+<!-- As a heading -->
+ <div style="background:rgb(49, 48, 48); opacity: 0.8; padding: 80px;">
+
+<nav class="navbar " style="position: fixed; top: 0; right: 40px; left: 40px;  background:rgb(49, 48, 48); text-align: center;">
+  <div class="container-fluid" >
+    <span class="navbar-brand mb-0 h1 title"style="opacity: 1; background:rgb(49, 48, 48);">EventTo</span>
+  </div>
+</nav>
+
+<p style="color: red;">Fill up the sign up form</p>
+
+    <form class="row g-3 " id="valid">
+  <div class="col-md-4">
+    <label for="validationDefault01" class="form-label style_opacity" style="opacity: 1;">First name</label>
+    <input type="text" class="form-control first_name" id="validationDefault01" value="" required>
+  </div>
+  <div class="col-md-4">
+    <label for="validationDefault02" class="form-label style_opacity">Last name</label>
+    <input type="text" class="form-control last_name" id="validationDefault02" value="" required>
+  </div>
+  <div class="col-md-4">
+    <label for="validationDefaultUsername" class="form-label style_opacity ">Username</label>
+    <div class="input-group">
+      <span class="input-group-text style_opacity" id="inputGroupPrepend2 ">@</span>
+      <input type="text" class="form-control user_name" id="validationDefaultUsername" value="" aria-describedby="inputGroupPrepend2" required>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <label for="validationDefault03" class="form-label style_opacity ">City</label>
+    <input type="text" class="form-control city" id="validationDefault03" value="" required>
+  </div>
+  <div class="col-md-3">
+    <label for="validationDefault04" class="form-label style_opacity ">State</label>
+    <select class="form-select state" id="validationDefault04" value="" required>
+      <option selected disabled value="">Choose...</option>
+      <option>Assam</option>
+      <option>Nagaland</option>
+      <option>Arnuchal</option>
+      <option>Tripura</option>
+      <option>Meghalaya</option>
+      <option>other</option>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <label for="validationDefault05" class="form-label style_opacity">Zip</label>
+    <input type="text" class="form-control postal_code" id="validationDefault05" value=" "required>
+  </div>
+  <div class="col-12">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="invalidCheck2" required>
+      <label class="form-check-label style_opacity" for="invalidCheck2">
+        Agree to terms and conditions
+      </label>
+    </div>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary style_opacity" type="submit" >submit</button>
+  </div>
+</form>
+</div>
+
+<script src="db.js"></script>
+<script src="handle.js"></script>
+<script src="server.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+    
+   
+</body>
+</html>

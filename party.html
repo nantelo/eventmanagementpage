@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventoTo/Party Booking</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    /* --- BASE STYLES --- */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #111, #000);
+      background: url('pictures/party.webp');
+      background-size: cover;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff00c890, #6f00ffcc);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      box-shadow: 0 4px 20px rgba(255, 0, 200, 0.3);
+    }
+
+    header h1 {
+      font-size: 2.6em;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px #ff00c8;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.1em;
+      color: #f0e6ff;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 30px;
+      gap: 120px;
+    }
+
+    /* --- FORM CONTAINER --- */
+    .form-container {
+      flex: 1 1 350px;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(255, 0, 200, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(255, 0, 200, 0.5);
+    }
+
+    h2 {
+      color: #ff00c8;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #7000ff;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: black;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1em;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      box-shadow: 0 0 10px #ff00c8;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    button {
+      background: linear-gradient(90deg, #ff00c8, #7000ff);
+      border: none;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.1em;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 10px #ff00c8;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #7000ff, #ff00c8);
+      box-shadow: 0 0 20px #ff00c8;
+      transform: scale(1.05);
+    }
+
+    /* --- MAP CONTAINER --- */
+    .map-container {
+      flex: 1 1 600px;
+      height: 300px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #ff00c8;
+      box-shadow: 0 0 25px rgba(255, 0, 200, 0.4);
+    }
+
+    /* --- PLACES --- */
+    .places {
+      margin-top: 20px;
+    }
+
+    .place {
+      background: rgba(255, 0, 200, 0.1);
+      padding: 12px;
+      border-left: 4px solid #ff00c8;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .place:hover {
+      background: rgba(255, 0, 200, 0.2);
+      transform: translateX(5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #bbb;
+      font-size: 0.9em;
+      background: #111;
+      border-top: 1px solid #333;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .map-container {
+        width: 90%;
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🎉 Party Event Booking</h1>
+    <p>Plan your ultimate night out and discover the hottest party spots!</p>
+  </header>
+
+  <div class="container">
+    <div class="form-container">
+      <h2>Book Your Party</h2>
+      <form id="partyForm">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="date">Party Date:</label>
+        <input type="date" id="date" required>
+
+        <label for="city">Select City:</label>
+        <select id="city" required>
+          <option value="">Choose a City...</option>
+          <option value="Goa">Goa</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Bangalore">Bangalore</option>
+        </select>
+
+        <button type="submit">Book Party</button>
+      </form>
+
+      <div class="places" id="placesList"></div>
+    </div>
+
+    <div class="map-container" id="map"></div>
+  </div>
+
+  <footer>© 2025 Party Event Management | Designed with 🎊 by EventTo</footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Initialize Map
+    const map = L.map('map').setView([19.0760, 72.8777], 6); // Default Mumbai
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+
+    // City & Venue Data
+    const cities = {
+      "Goa": {
+        location: [15.2993, 74.1240],
+        venues: ["Tito’s Lane", "Café Mambo", "SinQ Nightclub", "LPK Waterfront"]
+      },
+      "Mumbai": {
+        location: [19.0760, 72.8777],
+        venues: ["Kitty Su", "Tryst", "Escobar", "Royalty Club"]
+      },
+      "Delhi": {
+        location: [28.6139, 77.2090],
+        venues: ["Toy Room", "Keya", "Privee", "Playboy Club"]
+      },
+      "Bangalore": {
+        location: [12.9716, 77.5946],
+        venues: ["Skyye Lounge", "Loft 38", "NoLimmits Lounge", "Ice Bar"]
+      }
+    };
+
+    // Handle Form Submission
+    document.getElementById("partyForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const cityName = document.getElementById("city").value;
+      const selectedCity = cities[cityName];
+      const placesDiv = document.getElementById("placesList");
+
+      if (selectedCity) {
+        map.setView(selectedCity.location, 13);
+
+        if (marker) map.removeLayer(marker);
+        marker = L.marker(selectedCity.location).addTo(map)
+          .bindPopup(`<b>${cityName}</b><br>Party hotspot! 🎉`).openPopup();
+
+        placesDiv.innerHTML = `<h3 style="color:#ff00c8;">Top Party Venues in ${cityName}</h3>`;
+        selectedCity.venues.forEach(venue => {
+          const div = document.createElement("div");
+          div.classList.add("place");
+          div.textContent = venue;
+          placesDiv.appendChild(div);
+        });
+
+        alert(`🎊 Your party event in ${cityName} has been booked!`);
+      }
+    });
+  </script>
+</body>
+</html>

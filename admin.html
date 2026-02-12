@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Booking Dashboard</title>
+<meta name="viewport" content="width=device-width">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+body{
+ background:#e6e6ff;
+ padding:30px;
+}
+
+header{
+ background:#4b2cff;
+ padding:15px;
+ color:white;
+ font-size:24px;
+ border-radius:10px;
+ margin-bottom:20px;
+}
+
+.container{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+table{
+ width:100%;
+ margin-top:20px;
+ border-collapse:collapse;
+ text-align:center;
+}
+
+th,td{
+ border:1px solid #aaa;
+ padding:10px;
+}
+
+th{
+ background:#4b2cff;
+ color:white;
+}
+
+input{
+ padding:10px;
+ width:100%;
+ margin:5px 0;
+ border-radius:6px;
+ border:1px solid #999;
+}
+
+button{
+ padding:10px;
+ font-size:16px;
+ border:none;
+ border-radius:6px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+#addBtn{
+ background:#009722;
+ color:white;
+ width:100%;
+}
+
+.deleteBtn{
+ background:#ff0022;
+ color:white;
+ width:100%;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+ Admin Booking Management
+</header>
+
+<div class="container">
+
+  <!-- Add booking form -->
+  <h3>Add New Booking</h3>
+
+  <input id="customerName" placeholder="Customer Name">
+  <input id="date" type="date">
+  <input id="eventType" placeholder="Event Type (Wedding, Party, etc)">
+  <input id="phone" placeholder="Phone No">
+
+  <button id="addBtn" onclick="addBooking()">Add Booking</button>
+
+
+  <!-- Booking Data Table -->
+  <h3 style="margin-top:20px;">Bookings List</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Customer</th>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="bookingTable"></tbody>
+  </table>
+
+</div>
+
+
+<script>
+
+let bookings = [];
+
+function load(){
+  let stored = localStorage.getItem("bookingData");
+
+  if(stored){
+    bookings = JSON.parse(stored);
+  }
+
+  display();
+}
+
+function addBooking(){
+  let name = customerName.value;
+  let ev   = eventType.value;
+  let dt   = date.value;
+  let ph   = phone.value;
+
+  if(!name || !ev || !dt || !ph){
+    alert("Fill all fields");
+    return;
+  }
+
+  bookings.push({name, event:ev, date:dt, phone:ph});
+
+  localStorage.setItem("bookingData", JSON.stringify(bookings));
+
+  display();
+
+  customerName.value="";
+  eventType.value="";
+  date.value="";
+  phone.value="";
+}
+
+function removeBooking(index){
+  bookings.splice(index,1);
+  localStorage.setItem("bookingData", JSON.stringify(bookings));
+  display();
+}
+
+function display(){
+  bookingTable.innerHTML="";
+
+  bookings.forEach((b,i)=>{
+    bookingTable.innerHTML += `
+      <tr>
+        <td>${i+1}</td>
+        <td>${b.name}</td>
+        <td>${b.event}</td>
+        <td>${b.date}</td>
+        <td>${b.phone}</td>
+        <td><button class="deleteBtn" onclick="removeBooking(${i})">Delete</button></td>
+      </tr>
+    `;
+  });
+}
+
+load();
+
+</script>
+
+</body>
+</html>

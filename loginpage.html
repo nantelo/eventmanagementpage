@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventTo/login?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4c2cffd3,#00c8ff);
+    animation:bgMove 4s alternate infinite;
+}
+@keyframes bgMove{
+    100%{
+        background:linear-gradient(135deg,#05bef1de,#4327e3ee);
+    }
+}
+
+.container{
+    width:900px;
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.box{
+    flex:1;
+     background-color: rgba(35, 34, 34, 0.845);
+    color: white;
+    padding:35px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 0 35px rgba(0,0,0,0.25);
+    transform:scale(0.92);
+    transition:.4s;
+}
+.box:hover{
+    transform:scale(1);
+    box-shadow:0 0 50px rgba(0,0,0,0.33);
+}
+
+.box h2{
+    margin-bottom:18px;
+    font-size:25px;
+   
+}
+
+input{
+    width:100%;
+    padding:13px;
+    border-radius:8px;
+    border:1px solid #aaa;
+    margin:10px 0;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:13px;
+    background:#4b2cff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{
+    opacity:.8;
+    transform:scale(1.05);
+}
+
+.sub-btn{
+    background:#06ba37 !important;
+    margin-top:7px;
+}
+
+#msg{
+    position:absolute;
+    bottom:20px;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    text-shadow:0px 0px 8px black;
+}
+.login_title{
+     font-size: xx-large;
+    font-weight: 1000;
+    text-shadow: orange 1px 1px;
+    position: fixed;
+    top: 20px;
+}
+#msg{
+    color: red;
+}
+
+</style>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="login_title">EventTo</h1>
+
+<div class="container">
+
+    <!---------------- ADMIN ---------------->
+    <div class="box">
+        <h2>Admin Login</h2>
+
+        <input id="admin_user" placeholder="user name..">
+        <input id="admin_pass" type="password" placeholder="Password...">
+
+        <button onclick="adminLogin()">Login</button>
+    </div>
+
+
+    <!---------------- USER ---------------->
+    <div class="box">
+        <h2>User Login</h2>
+
+        <input id="user_user" placeholder="Username">
+        <input id="user_pass" type="password" placeholder="Password">
+
+        <button onclick="userLogin()">Login</button>
+        <button class="sub-btn" onclick="signup()">Create Account</button>
+    </div>
+
+</div>
+
+<p id="msg"></p>
+
+<script>
+
+function adminLogin(){
+   let u=admin_user.value;
+   let p=admin_pass.value;
+
+   if(u=="admin" && p=="admin"){
+        window.location.href="admin.html";
+   }else{
+        msg.textContent = "Invalid ADMIN login!";
+   }
+}
+
+function userLogin(){
+   let u=user_user.value;
+   let p=user_pass.value;
+    
+   if(u=="user" && p=="pass"){
+        window.location.href="index.html";
+   }else{
+        msg.textContent = "Invalid USER login!";
+   }
+}
+
+function signup(){
+    window.location.href="eventbooking.html";
+}
+
+</script>
+
+</body>
+</html>

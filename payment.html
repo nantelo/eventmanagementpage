@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>payment?</title>
+    <style>
+        .gridclass{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr ;
+        gap: 5px;
+        }
+        .payment-box{
+           position: relative;
+           
+           left: 30%;
+            border:black solid;
+            max-width: 400px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: center;
+        }
+        body{
+           background-color: gray;
+            
+        }
+        table{
+            background-color: rgba(0, 0, 0, 0.789);
+            color: brown;
+        }
+        button{
+            padding: 2px;
+             color: brown;
+        }
+        h5{
+             color: brown;
+        }
+    </style>
+</head>
+<body>
+
+<div class="gridclass">
+
+<!-- BEACH -->
+<table border="1">
+<tr><th>EVENT</th><th>PLACES</th><th>PAYMENT</th></tr>
+
+<tr><td rowspan="4">BEACH</td><td>Goa Beach</td><td><button onclick="amount1(8000,'BEACH','Goa Beach')">8000</button></td></tr>
+<tr><td>Marina Beach</td><td><button onclick="amount1(9000,'BEACH','Marina Beach')">9000</button></td></tr>
+<tr><td>Kovalam Beach</td><td><button onclick="amount1(10000,'BEACH','Kovalam Beach')">10000</button></td></tr>
+<tr><td>Varkala Beach</td><td><button onclick="amount1(7000,'BEACH','Varkala Beach')">7000</button></td></tr>
+
+</table>
+
+<!-- PARTY -->
+<table border="1">
+<tr><th>EVENT</th><th>PLACES</th><th>PAYMENT</th></tr>
+
+<tr><td rowspan="4">PARTY</td><td>Goa</td><td><button onclick="amount1(10000,'PARTY','Goa')">10000</button></td></tr>
+<tr><td>Mumbai</td><td><button onclick="amount1(9000,'PARTY','Mumbai')">9000</button></td></tr>
+<tr><td>Delhi</td><td><button onclick="amount1(10000,'PARTY','Delhi')">10000</button></td></tr>
+<tr><td>Bangalore</td><td><button onclick="amount1(12000,'PARTY','Bangalore')">12000</button></td></tr>
+
+</table>
+
+<!-- DINNER -->
+<table border="1">
+<tr><th>EVENT</th><th>PLACES</th><th>PAYMENT</th></tr>
+
+<tr><td rowspan="4">DINNER</td><td>Goa</td><td><button onclick="amount1(9000,'DINNER','Goa')">9000</button></td></tr>
+<tr><td>Chennai</td><td><button onclick="amount1(9000,'DINNER','Chennai')">9000</button></td></tr>
+<tr><td>Delhi</td><td><button onclick="amount1(10000,'DINNER','Delhi')">10000</button></td></tr>
+<tr><td>Bangalore</td><td><button onclick="amount1(15000,'DINNER','Bangalore')">15000</button></td></tr>
+
+</table>
+
+<!-- TRIP -->
+<table border="1">
+<tr><th>EVENT</th><th>PLACES</th><th>PAYMENT</th></tr>
+
+<tr><td rowspan="4">TRIP</td><td>Goa</td><td><button onclick="amount1(10000,'TRIP','Goa')">10000</button></td></tr>
+<tr><td>Manali</td><td><button onclick="amount1(9000,'TRIP','Manali')">9000</button></td></tr>
+<tr><td>Jaipur</td><td><button onclick="amount1(10000,'TRIP','Jaipur')">10000</button></td></tr>
+<tr><td>Kerala</td><td><button onclick="amount1(9000,'TRIP','Kerala')">9000</button></td></tr>
+
+</table>
+
+<!-- WEDDING -->
+<table border="1">
+<tr><th>EVENT</th><th>PLACES</th><th>PAYMENT</th></tr>
+
+<tr><td rowspan="4">WEDDING</td><td>Jaipur</td><td><button onclick="amount1(100000,'WEDDING','Jaipur')">100000</button></td></tr>
+<tr><td>Udaipur</td><td><button onclick="amount1(120000,'WEDDING','Udaipur')">120000</button></td></tr>
+<tr><td>Goa</td><td><button onclick="amount1(1500000,'WEDDING','Goa')">1500000</button></td></tr>
+<tr><td>Kerala</td><td><button onclick="amount1(100000,'WEDDING','Kerala')">100000</button></td></tr>
+
+</table>
+<table border="1">
+<tr><th>EVENT</th><th>PLACES</th><th>PAYMENT</th></tr>
+
+<tr><td rowspan="4">upcoming</td><td>.....</td><td><button >.....</button></td></tr>
+<tr><td>.....</td><td><button >.....</button></td></tr>
+<tr><td>.....</td><td><button >......</button></td></tr>
+<tr><td>.....</td><td><button >.....</button></td></tr>
+
+</table>
+
+</div>
+
+<br><br>
+
+<div class="payment-box">
+    <h5>select your booking event</h5>
+
+<label>Amount</label>
+<input type="number" id="amount" style="pointer-events: none;" >
+
+<button onclick="payWithRazorpay()" style="color:white;background:green;padding:6px;">Pay Now</button>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+function amount1(amountValue,eventValue,placeValue){
+
+    document.getElementById("amount").value = amountValue;
+
+    localStorage.setItem("book_event",eventValue);
+    localStorage.setItem("book_place",placeValue);
+}
+
+function payWithRazorpay(){
+
+    let amount = document.getElementById("amount").value;
+
+    if(amount==="" || amount<=0){
+        alert("Enter valid amount!");
+        return;
+    }
+
+    var options = {
+        "key": "rzp_test_Rj7RFT8CP1a2vf",
+        "amount": amount*100,
+        "currency": "INR",
+        "name": "EventTo",
+        "handler": function (response){
+
+            localStorage.setItem("book_amount",amount);
+            localStorage.setItem("book_payment",response.razorpay_payment_id);
+
+            window.location.href="payment-success.html";
+        }
+    };
+
+    var pay = new Razorpay(options);
+    pay.open();
+}
+
+</script>
+
+</body>
+</html>

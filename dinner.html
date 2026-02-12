@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> EventTo/Dinner Booking</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    /* --- GENERAL STYLE --- */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #1a1a1a, #000);
+      color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      background: url('pictures/dinner.jpg');
+      background-size: cover;
+    }
+
+    header {
+      background: rgba(39, 38, 38, 0.768);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 1.1em;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+      gap: 100px;
+      
+    }
+
+    .form-container, .map-container {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+      padding: 25px;
+      margin: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-container:hover, .map-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .form-container {
+      flex: 1 1 320px;
+      max-width: 380px;
+      color: #000;
+    }
+
+    .map-container {
+      flex: 1 1 600px;
+      height: 300px;
+      border: 2px solid #daa520;
+    }
+
+    h2 {
+      color: #ffd700;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: 500;
+     color: #000;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px 0;
+      border-radius: 10px;
+      border: 1px solid #555;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8f9fa;
+      font-size: 1em;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #ffd700;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    button {
+      background: linear-gradient(90deg, #b8860b, #ffd700);
+      border: none;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #ffd700, #b8860b);
+      transform: scale(1.05);
+    }
+
+    .places {
+      margin-top: 20px;
+    }
+
+    .place {
+      background: rgba(255, 215, 0, 0.1);
+      padding: 12px;
+      border-left: 4px solid #ffd700;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .place:hover {
+      background: rgba(255, 215, 0, 0.2);
+      transform: translateX(4px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #111;
+      color: #bbb;
+      font-size: 0.9em;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .map-container {
+        height: 400px;
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🍷 Dinner  Booking</h1>
+    <p>Plan your elegant dinner night & discover top dining venues near you</p>
+  </header>
+
+  <div class="container">
+    <div class="form-container">
+      <h2>Reserve Your Table</h2>
+      <form id="dinnerForm">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email address" required>
+
+        <label for="date">Dinner Date:</label>
+        <input type="date" id="date" required>
+
+        <label for="city">Select City:</label>
+        <select id="city" required>
+          <option value="">Choose a City...</option>
+          <option value="Goa">Goa</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bangalore">Bangalore</option>
+        </select>
+
+        <button type="submit">Book Dinner</button>
+      </form>
+
+      <div class="places" id="placesList"></div>
+    </div>
+
+    <div class="map-container" id="map"></div>
+  </div>
+
+  <footer>© 2025 Dinner Event Management | Designed with 🍷 by EventTo</footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Initialize map
+    const map = L.map('map').setView([19.0760, 72.8777], 6); // Default Mumbai
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+
+    // City data
+    const cities = {
+      "Goa": {
+        location: [15.2993, 74.1240],
+        venues: ["The Fisherman’s Wharf", "Mum’s Kitchen", "Thalassa", "Martin’s Corner"]
+      },
+      "Chennai": {
+        location: [13.0827, 80.2707],
+        venues: ["Above Sea Level", "Kipling Café", "The Flying Elephant", "The Marina"]
+      },
+      "Mumbai": {
+        location: [19.0760, 72.8777],
+        venues: ["Gadda Da Vida", "Bayview Café", "The Table", "Leopold Café"]
+      },
+      "Bangalore": {
+        location: [12.9716, 77.5946],
+        venues: ["Skyye Lounge", "Ebony", "Toit", "The Black Rabbit"]
+      }
+    };
+
+    // Form submit logic
+    document.getElementById("dinnerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const cityName = document.getElementById("city").value;
+      const selectedCity = cities[cityName];
+      const placesDiv = document.getElementById("placesList");
+
+      if (selectedCity) {
+        map.setView(selectedCity.location, 13);
+
+        if (marker) map.removeLayer(marker);
+        marker = L.marker(selectedCity.location).addTo(map)
+          .bindPopup(`<b>${cityName}</b><br>Elegant Dinner Location!`).openPopup();
+
+        // Display nearby venues
+        placesDiv.innerHTML = `<h3 style="color:#ffd700;">Top Dining Spots in ${cityName}</h3>`;
+        selectedCity.venues.forEach(venue => {
+          const div = document.createElement("div");
+          div.classList.add("place");
+          div.textContent = venue;
+          placesDiv.appendChild(div);
+        });
+
+        alert(`🍽️ Reservation confirmed for your dinner in ${cityName}!`);
+      }
+    });
+  </script>
+</body>
+</html>

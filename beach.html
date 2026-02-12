@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventTo/beach booking</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom right, #87CEEB, #f5f5dc);
+       background: url('pictures/beach.jpg');
+        background-size: cover;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .container {
+       
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+     gap: 150px;
+      
+      padding: 20px;
+    }
+
+    .form-container, .map-container {
+      background:rgba(45, 44, 44, 0.832);
+      color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin: 10px;
+    }
+
+    .form-container {
+      flex: 1 1 300px;
+      max-width: 400px;
+    }
+
+    .map-container {
+      flex: 1 1 200px;
+      color:white;
+      font-size: large;
+      font-weight: 800;
+      height: 300px;
+    }
+
+    input, select, button {
+      width: 350px;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #023e8a;
+    }
+
+    .places {
+      margin-top: 20px;
+      color: black;
+    }
+
+    .place {
+      background: #f0f8ff;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .place:hover {
+      background: #e0f7fa;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌊 Beach  Booking</h1>
+    <p>Book your dream beach event and explore nearby attractions!</p>
+  </header>
+
+  <div class="container">
+    <div class="form-container">
+      <h2>Book Your Event</h2>
+     
+<form id="eventForm">
+  <label for="name">Full Name:</label>
+  <input type="text" id="name" class="namebeach" required>
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" class="emailbeach" required>
+
+  <label for="date">Event Date:</label>
+  <input type="date" id="date" class="datebeach" required>
+
+  <label for="beach">Select Beach:</label>
+  <select id="beach" class="locationbeach" required>
+    <option value="">Choose...</option>
+    <option value="Goa Beach">Goa Beach</option>
+    <option value="Marina Beach">Marina Beach</option>
+    <option value="Kovalam Beach">Kovalam Beach</option>
+    <option value="Varkala Beach">Varkala Beach</option>
+  </select>
+  <button type="submit" class="onclick">Book Event</button>
+</form>
+
+      <div class="places" id="placesList"></div>
+    </div>
+
+    <div class="map-container" id="map">
+      Escape to the serene shores and let the waves set the perfect backdrop for your special day.
+Book your dream beach experience with us and enjoy a beautiful blend of nature, relaxation, and unforgettable moments. 
+Whether you're planning a romantic getaway, a
+ fun family trip, a corporate outing, or a grand celebration—our premium beach booking service ensures everything is perfectly arranged for you.
+
+    </div>
+  </div>
+ 
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"> </script>
+
+ 
+
+ 
+
+<script>
+  document.getElementById("eventForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const date = document.getElementById("date").value;
+      const beachName = document.getElementById("beach").value;
+
+      if(!name || !email || !date || !beachName){
+        alert("Please fill all fields.");
+        return;
+      }
+
+      
+      const bookings = JSON.parse(localStorage.getItem("beach_bookings")) || [];
+
+    
+      
+      bookings.push({
+        name: name,
+        email: email,
+        date: date,
+        location: beachName
+      });
+
+      // save back to localStorage
+      localStorage.setItem("beach_bookings", JSON.stringify(bookings));
+
+      // (Optional) the rest of your UI logic: set marker, show places, etc.
+      alert(`✅ Your beach event at ${beachName} has been booked!`);
+      window.open('bookingrecord.html');
+      // reset form
+      document.getElementById("eventForm").reset();
+
+
+
+
+ 
+    // Handle form submission
+    
+    
+   });
+
+
+</script>
+<script src="bookingrecord.js"></script>
+   
+ 
+</body>
+</html>

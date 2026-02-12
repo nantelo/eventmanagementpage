@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventTO/Wedding Booking</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    /* ===== Base Styles ===== */
+    body {
+      font-family: 'Playfair Display', 'Poppins', serif;
+      margin:0 ;
+      padding-top:0;
+      background: linear-gradient(135deg, #fff0f5ce, #ffe4e1);
+      color: #333;
+      background: url('pictures/wedding.jpeg');
+      background-size: cover;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f7d9d98d, #fce4ecbc);
+      text-align: center;
+      padding: 50px 20px;
+      color: #a0522d;
+      box-shadow: 0 4px 25px rgba(255, 182, 193, 0.4);
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.1em;
+      color: #7b5e57;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 30px;
+      gap: 120px;
+    }
+
+    /* ===== Form Section ===== */
+    .form-container {
+      flex: 1 1 350px;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid #f5b5b5;
+      box-shadow: 0 4px 20px rgba(255, 182, 193, 0.3);
+      transition: 0.3s ease;
+    }
+
+    .form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(255, 182, 193, 0.4);
+    }
+
+    h2 {
+      color: #a0522d;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #5a3e36;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid #e3b6b6;
+      font-size: 1em;
+      outline: none;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    input:focus, select:focus {
+      border-color: #d48a8a;
+      box-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+    }
+
+    button {
+      background: linear-gradient(135deg, #f4a7a7, #d48a8a);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.1em;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #d48a8a, #f4a7a7);
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+    }
+
+    /* ===== Map Section ===== */
+    .map-container {
+      flex: 1 1 600px;
+      height: 300px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid #f4a7a7;
+      box-shadow: 0 0 20px rgba(255, 182, 193, 0.4);
+    }
+
+    /* ===== Venues List ===== */
+    .venues {
+      margin-top: 20px;
+    }
+
+    .venue {
+      background: rgba(255, 192, 203, 0.2);
+      padding: 12px;
+      border-left: 4px solid #d48a8a;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .venue:hover {
+      background: rgba(255, 192, 203, 0.3);
+      transform: translateX(5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #fff;
+      background: #a0512d96;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .map-container {
+        width: 90%;
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>💒 Wedding Event Booking</h1>
+    <p>Plan your dream wedding at the most romantic venues across India 💕</p>
+  </header>
+
+  <div class="container">
+    <div class="form-container">
+      <h2>Book Your Wedding</h2>
+      <form id="weddingForm">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="date">Wedding Date:</label>
+        <input type="date" id="date" required>
+
+        <label for="location">Select Location:</label>
+        <select id="location" required>
+          <option value="">Choose Location...</option>
+          <option value="Jaipur">Jaipur</option>
+          <option value="Udaipur">Udaipur</option>
+          <option value="Goa">Goa</option>
+          <option value="Kerala">Kerala</option>
+        </select>
+
+        <button type="submit">Book Wedding</button>
+      </form>
+
+      <div class="venues" id="venuesList"></div>
+    </div>
+
+    <div class="map-container" id="map"></div>
+  </div>
+
+  <footer>© 2025 Wedding Event Management | Happily Ever After 💍</footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Initialize Map
+    const map = L.map('map').setView([20.5937, 78.9629], 5); // India default
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+
+    // Wedding Destinations Data
+    const destinations = {
+      "Jaipur": {
+        location: [26.9124, 75.7873],
+        venues: ["Samode Palace", "Jai Mahal Palace", "Fairmont Jaipur", "Leela Palace"]
+      },
+      "Udaipur": {
+        location: [24.5854, 73.7125],
+        venues: ["Taj Lake Palace", "City Palace", "The Oberoi Udaivilas", "Jagmandir Island Palace"]
+      },
+      "Goa": {
+        location: [15.2993, 74.1240],
+        venues: ["The Leela Goa", "Grand Hyatt", "Zuri White Sands", "Kenilworth Resort"]
+      },
+      "Kerala": {
+        location: [10.8505, 76.2711],
+        venues: ["Le Meridien Kochi", "Kumarakom Lake Resort", "The Raviz", "Taj Bekal"]
+      }
+    };
+
+    // Handle Form Submission
+    document.getElementById("weddingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const locName = document.getElementById("location").value;
+      const selected = destinations[locName];
+      const venuesDiv = document.getElementById("venuesList");
+
+      if (selected) {
+        map.setView(selected.location, 12);
+
+        if (marker) map.removeLayer(marker);
+        marker = L.marker(selected.location).addTo(map)
+          .bindPopup(`<b>${locName}</b><br>Perfect wedding destination 💐`).openPopup();
+
+        venuesDiv.innerHTML = `<h3 style="color:#a0522d;">Top Wedding Venues in ${locName}</h3>`;
+        selected.venues.forEach(v => {
+          const div = document.createElement("div");
+          div.classList.add("venue");
+          div.textContent = v;
+          venuesDiv.appendChild(div);
+        });
+
+        alert(`💍 Your wedding at ${locName} has been booked successfully!`);
+      }
+    });
+  </script>
+</body>
+</html>

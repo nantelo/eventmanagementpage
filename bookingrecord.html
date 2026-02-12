@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking Records</title>
+  <style>
+    body{font-family:Arial;margin:20px;background:rgb(23, 23, 23); color:white;}
+    h1{color:white}
+    
+    .deleteBtn{background:#ff4d4f;color:white;border:none;padding:8px;border-radius:6px;cursor:pointer}
+    .controls{margin-bottom:12px}
+#recordsContainer{
+    display: grid;
+   grid-template-columns: 1fr 1fr 1fr  1fr 1fr 80px; 
+    gap: 8px;
+    border: solid gray 0.5px;
+    padding: 10px;
+}
+.divbtn{
+  background-color: rgba(226, 26, 26, 0.54);
+}
+  </style>
+</head>
+<body>
+
+  <h1>Booking Records</h1>
+
+  <div class="controls">
+    <button onclick="loadBookings()" class="divbtn">Reload</button>
+    <button onclick="clearAll()" class="divbtn">Clear All</button>
+  </div>
+
+  
+    <!-- records inserted here -->
+ <div id="recordsContainer" style="grid-column:1/-1"></div>
+  
+
+  <script src="bookingrecord.js"></script>
+</body>
+</html>
